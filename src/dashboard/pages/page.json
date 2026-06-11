@@ -1,0 +1,5 @@
+{
+  "$schema": "https://dev.wix.com/wix-cli/schemas/dashboard-page.json",
+  "id": "bc760d3f-7def-4853-a2e3-db3536d8c8fb",
+  "title": "hubspot-integration"
+}
