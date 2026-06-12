@@ -93,18 +93,23 @@ const Index: FC = () => {
   };
 
   const handleSaveMappings = async () => {
+    // Check for duplicate HubSpot properties
+    const hubspotProps = mappings.map(m => m.hubspotProp).filter(p => p !== '');
+    const duplicates = hubspotProps.filter((p, i) => hubspotProps.indexOf(p) !== i);
+    if (duplicates.length > 0) {
+      dashboard.showToast({
+        message: `Duplicate HubSpot property: ${duplicates[0]}. Each property can only be mapped once.`,
+        type: 'error',
+      });
+      return;
+    }
+
     setIsSavingMappings(true);
     try {
       sessionStorage.setItem('hubspot_mappings', JSON.stringify(mappings));
-      dashboard.showToast({
-        message: 'Field mappings saved!',
-        type: 'success',
-      });
+      dashboard.showToast({ message: 'Mappings saved!', type: 'success' });
     } catch (err: any) {
-      dashboard.showToast({
-        message: `Save failed: ${err.message}`,
-        type: 'error',
-      });
+      dashboard.showToast({ message: `Save failed: ${err.message}`, type: 'error' });
     } finally {
       setIsSavingMappings(false);
     }
